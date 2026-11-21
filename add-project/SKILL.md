@@ -63,6 +63,17 @@ Descriptions follow the house style: every short description should sound like t
 
 Match their voice, length, sentence structure, punctuation and capitalization, and how they open. Don't make one sound like the other: short descriptions follow the short-description pattern, and long descriptions follow the long-description pattern. Apply this whether you write the text yourself or tidy up what the user gave you, but keep the user's facts and don't invent details.
 
+For long descriptions, also read `long-description-style.md` in this skill's folder and follow it, so every project's description sounds the same. It covers length, voice, punctuation, and the other markup tags (`[code=]`, `[bold=]`, `[smallcaps=]`, `[emoji=]`).
+
+### screenshots/ Media Conventions
+
+The `screenshots/` folder renders its files in alphabetical order. Besides images (`.png`, `.jpg`, `.gif`) and videos (`.mp4`, `.mov`), it supports:
+
+- **YouTube video** — a `.txt` file whose name contains `youtube` (e.g. `youtube-1.txt`) containing a single YouTube URL. Renders as an embedded player. Modifiers in the filename: `--autoplay` (muted/looped/no controls), `--aspect=9x16` (custom aspect ratio).
+- **YouTube playlist** — a `.txt` file whose name contains `youtube-playlist` (e.g. `youtube-playlist-1.txt`) containing a playlist URL (`https://www.youtube.com/playlist?list=...` or any watch URL with a `&list=...` param). Every video in the playlist is fetched and rendered as its own individual embedded player, in playlist (oldest-first) order. Supports the same `--autoplay` and `--aspect=` modifiers, which apply to all videos, plus `--newest-first` to reverse the order so the latest video shows first. Playlist contents are cached for 6 hours.
+
+Both auto-generate `video` and `youtube` tags — do not add those manually.
+
 ## Workflow
 
 1. Run `./pull` from the projects-site-generator directory to sync the latest changes before doing anything else. It pulls the site code with git and the `projects/` content with rsync.
@@ -74,7 +85,7 @@ Match their voice, length, sentence structure, punctuation and capitalization, a
    - Before you write the short or long description, read existing ones and follow the house style (see "House style" above).
 4. Create the project folder at `~/Developer/Local Server Root/projects-site-generator/projects/{folder-name}/`.
 5. Write `manifest.json` with the gathered data.
-6. If the user provided a long description, write `longDescription.txt`.
+6. If the user provided a long description or asked for one, write `longDescription.txt` following `long-description-style.md`.
 7. If the user wants to add screenshots, create the `screenshots/` folder and let them know to place files there. Images (PNG/JPG/GIF) and videos (MP4/MOV) don't need compressing by hand: `./push` compresses new media automatically (lossless for images, visually lossless H.264 for videos).
    - Screenshots render in filename order and flow side by side, wrapping when the row is full. To force the next item onto a new row on wide screens, add `--break` to a file's name (e.g. `000-3-3up--break@2x.png`). It works on images, videos, audio and YouTube files, but not plain `.txt` text files (their `--suffix` is a style class).
 8. Ask the user if they want to push the changes now. If yes, run `./push "Add {project name}"` from the projects-site-generator directory. The script:
