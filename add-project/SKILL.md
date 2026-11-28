@@ -66,6 +66,7 @@ Plain text. Links use the format: `[link="url" Link Text]`
 5. Write `manifest.json` with the gathered data.
 6. If the user provided a long description, write `longDescription.txt`.
 7. If the user wants to add screenshots, create the `screenshots/` folder and let them know to place files there. Images (PNG/JPG/GIF) and videos (MP4/MOV) don't need compressing by hand: `./push` compresses new media automatically (lossless for images, visually lossless H.264 for videos).
+   - Screenshots render in filename order and flow side by side, wrapping when the row is full. To force the next item onto a new row on wide screens, add `--break` to a file's name (e.g. `000-3-3up--break@2x.png`). It works on images, videos, audio and YouTube files, but not plain `.txt` text files (their `--suffix` is a style class).
 8. Ask the user if they want to push the changes now. If yes, run `./push "Add {project name}"` from the projects-site-generator directory. The script:
    - compresses new media (`tools/compress-media`),
    - commits and pushes the site code with git (GitHub and leomancini.net),
