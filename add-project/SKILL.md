@@ -56,7 +56,7 @@ Plain text. Links use the format: `[link="url" Link Text]`
 
 ## Workflow
 
-1. Run `./pull` from the projects-site-generator directory to sync the latest changes before doing anything else.
+1. Run `./pull` from the projects-site-generator directory to sync the latest changes before doing anything else. It pulls the site code with git and the `projects/` content with rsync.
 2. Ask the user for the project details. At minimum, gather:
    - Project name
    - Short description
@@ -65,5 +65,9 @@ Plain text. Links use the format: `[link="url" Link Text]`
 4. Create the project folder at `~/Developer/Local Server Root/projects-site-generator/projects/{folder-name}/`.
 5. Write `manifest.json` with the gathered data.
 6. If the user provided a long description, write `longDescription.txt`.
-7. If the user wants to add screenshots, create the `screenshots/` folder and let them know to place image files there.
-8. Ask the user if they want to push the changes now. If yes, run `./push` from the projects-site-generator directory. The push script will prompt for a commit message — use something like "Add {project name}". Note: `./push` reads from stdin for the commit message, so pipe it in: `echo "Add {project name}" | ./push`
+7. If the user wants to add screenshots, create the `screenshots/` folder and let them know to place files there. Images (PNG/JPG/GIF) and videos (MP4/MOV) don't need compressing by hand: `./push` compresses new media automatically (lossless for images, visually lossless H.264 for videos).
+8. Ask the user if they want to push the changes now. If yes, run `./push "Add {project name}"` from the projects-site-generator directory. The script:
+   - compresses new media (`tools/compress-media`),
+   - commits and pushes the site code with git (GitHub and leomancini.net),
+   - mirrors `projects/` to leomancini.net with rsync (`tools/sync-projects push`). `projects/` is not a git repo. The sync also deletes files on the server that were removed locally; preview with `./tools/sync-projects push --dry-run`.
+   If the projects sync fails, don't retry it right away: the server's disk stalls under load, so tell the user and let them decide when to run `./tools/sync-projects push` again.
