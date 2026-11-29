@@ -32,6 +32,7 @@ Many projects have no long description at all. Leave the file out when there is 
 ## Punctuation
 
 - No em dashes or en dashes. Split into two sentences or reword.
+- The one exception is text quoted verbatim inside `[codeblock="..."]`, such as a prompt. Leave its punctuation as written.
 - No comma before "and" when it joins two clauses: "Everyone joins from their own phone and Claude is in the room alongside them."
 - Do use a comma before "and" in a list of three or more: "parsed, geocoded, and shown on a map".
 - End full sentences with a period, including one-line descriptions.
@@ -62,7 +63,7 @@ Two paragraphs:
 >
 > The print goes to a Polaroid Hi-Print 3x3 dye-sublimation printer, connected over Bluetooth to a Raspberry Pi inside the booth.
 
-Good files to reread for tone: `ai-photo-booth`, `ibackpack`, `infinite-pixel-machine`, `birthday-chat-room`, `world-view`, `handheld-computer-vision-rig`. Older files such as `tai-ping` contain em dashes and are not style references.
+Good files to reread for tone: `ai-photo-booth`, `ibackpack`, `infinite-pixel-machine`, `birthday-chat-room`, `world-view`, `handheld-computer-vision-rig`.
 
 ## Before saving
 

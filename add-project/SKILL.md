@@ -63,7 +63,7 @@ Descriptions follow the house style: every short description should sound like t
 
 Match their voice, length, sentence structure, punctuation and capitalization, and how they open. Don't make one sound like the other: short descriptions follow the short-description pattern, and long descriptions follow the long-description pattern. Apply this whether you write the text yourself or tidy up what the user gave you, but keep the user's facts and don't invent details.
 
-For long descriptions, also read `long-description-style.md` in this skill's folder and follow it, so every project's description sounds the same. It covers length, voice, punctuation, and the other markup tags (`[code=]`, `[bold=]`, `[smallcaps=]`, `[emoji=]`).
+For long descriptions, also read `long-description-style.md` in this skill's folder and follow it, so every project's description sounds the same. Where it and the existing descriptions differ, the style guide wins. It covers length, voice, punctuation, and the other markup tags (`[code=]`, `[bold=]`, `[smallcaps=]`, `[emoji=]`).
 
 ### screenshots/ Media Conventions
 
