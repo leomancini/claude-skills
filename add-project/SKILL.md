@@ -54,6 +54,15 @@ Notes:
 
 Plain text. Links use the format: `[link="url" Link Text]`
 
+### House style
+
+Descriptions follow the house style: every short description should sound like the existing short descriptions, and every long description should sound like the existing long descriptions. Before writing either, read a good sample of recent ones:
+
+- Short: `shortDescription` in `projects/*/manifest.json`
+- Long: `projects/*/longDescription.txt`
+
+Match their voice, length, sentence structure, punctuation and capitalization, and how they open. Don't make one sound like the other: short descriptions follow the short-description pattern, and long descriptions follow the long-description pattern. Apply this whether you write the text yourself or tidy up what the user gave you, but keep the user's facts and don't invent details.
+
 ## Workflow
 
 1. Run `./pull` from the projects-site-generator directory to sync the latest changes before doing anything else. It pulls the site code with git and the `projects/` content with rsync.
@@ -62,6 +71,7 @@ Plain text. Links use the format: `[link="url" Link Text]`
    - Short description
    - Start date (month and year, or full date)
 3. Optionally gather: links, tags, credits, and a long description. Only include fields the user provides — do not prompt for every optional field unless the user seems to want a thorough entry.
+   - Before you write the short or long description, read existing ones and follow the house style (see "House style" above).
 4. Create the project folder at `~/Developer/Local Server Root/projects-site-generator/projects/{folder-name}/`.
 5. Write `manifest.json` with the gathered data.
 6. If the user provided a long description, write `longDescription.txt`.
