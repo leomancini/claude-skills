@@ -14,6 +14,7 @@ This skill provisions new web applications on the DreamCompute server (root.nosh
 | Express Server | `setup-new-express-server.sh` | `{id}.noshado.ws` |
 | React App | `setup-new-react-app.sh` | `{id}.leo.gd` |
 | Full Stack App | `setup-new-full-stack-app.sh` | `{id}.leo.gd` |
+| Static Site | `setup-new-static-site.sh` | `{id}.leo.gd` |
 
 ## Workflow
 
@@ -28,6 +29,8 @@ ssh leo@root.noshado.ws '~/scripts/setup-new-express-server.sh --name "My Servic
 ssh leo@root.noshado.ws '~/scripts/setup-new-react-app.sh --name "My App" [--id my-app] [--domain my-app.leo.gd] [--private]'
 
 ssh leo@root.noshado.ws '~/scripts/setup-new-full-stack-app.sh --name "My App" [--id my-app] [--domain my-app.leo.gd] [--private]'
+
+ssh leo@root.noshado.ws '~/scripts/setup-new-static-site.sh --name "My Site" [--id my-site] [--domain my-site.leo.gd] [--private]'
 
 6. Clone the repo into ~/Developer from GitHub: `git clone git@github.com:leomancini/{id}.git ~/Developer/{id}`
 
@@ -49,7 +52,7 @@ ssh leo@root.noshado.ws '~/scripts/setup-new-full-stack-app.sh --name "My App" [
 
 1. `cd` into the cloned repo at `~/Developer/{id}`
 2. If Anthropic API access was enabled, create a `.env` file in the cloned repo with `ANTHROPIC_API_KEY=<key>` (using the key provided by the user in step 3). The `.env` is gitignored — it lives only on the server and locally, not on GitHub.
-3. Run `npm install`
+3. Run `npm install` (skip steps 3–4 for a Static Site: it is plain HTML in `~/domains/{domain}/html` with no build or dev server)
 4. Start the local dev server by running `npm run dev` in the background (using `run_in_background: true`)
 5. Report back to the user:
    - The live URL: https://{domain}
