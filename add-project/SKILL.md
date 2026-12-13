@@ -88,8 +88,18 @@ Both auto-generate `video` and `youtube` tags — do not add those manually.
 6. If the user provided a long description or asked for one, write `longDescription.txt` following `long-description-style.md`.
 7. If the user wants to add screenshots, create the `screenshots/` folder and let them know to place files there. Images (PNG/JPG/GIF) and videos (MP4/MOV) don't need compressing by hand: `./push` compresses new media automatically (lossless for images, visually lossless H.264 for videos).
    - Screenshots render in filename order and flow side by side, wrapping when the row is full. To force the next item onto a new row on wide screens, add `--break` to a file's name (e.g. `000-3-3up--break@2x.png`). It works on images, videos, audio and YouTube files, but not plain `.txt` text files (their `--suffix` is a style class).
-8. Ask the user if they want to push the changes now. If yes, run `./push "Add {project name}"` from the projects-site-generator directory. The script:
+8. Ask the user if they want to push the changes now. If yes, run `./push "Add {project name}" {folder-name}` from the projects-site-generator directory (the folder name makes it sync only that project, which is much faster). The script:
+   - pulls first, and stops if this copy is behind the server,
    - compresses new media (`tools/compress-media`),
+   - rebuilds the site cache (`tools/update-cache`, needs the PHP CLI),
    - commits and pushes the site code with git (GitHub and leomancini.net),
-   - mirrors `projects/` to leomancini.net with rsync (`tools/sync-projects push`). `projects/` is not a git repo. The sync also deletes files on the server that were removed locally; preview with `./tools/sync-projects push --dry-run`.
+   - mirrors `projects/` to leomancini.net with rsync (`tools/sync-projects push`). `projects/` is not a git repo. Preview with `./tools/sync-projects push --dry-run`. Because `./push` pulls first, it never deletes files on the server; see "Removing or renaming a screenshot" below.
    If the projects sync fails, don't retry it right away: the server's disk stalls under load, so tell the user and let them decide when to run `./tools/sync-projects push` again.
+
+## Things that go wrong
+
+The repo's `CLAUDE.md` has the full rules; read it before any push. Three things to know up front:
+
+- **Removing or renaming a screenshot.** `./push` cannot delete anything on the server: it pulls first, and the pull downloads again every file that is on the server and missing locally. So replacing a project's screenshots with a different set needs the steps under "Deleting files from the server" in `CLAUDE.md`: `./pull {folder-name}`, delete the old files locally (after the pull, not before), `./tools/sync-projects push --dry-run {folder-name}`, show the user the `*deleting` lines and get a yes, `CONFIRM_DELETES=<count> ./tools/sync-projects push {folder-name}`, then `./push "message" {folder-name}` for the cache. If old screenshots are still on the page after a push, this is why.
+- **PHP.** The cache step needs the PHP CLI. `tools/update-cache` finds the one inside `/Applications/MAMP` by itself when `php` is not on PATH, so don't set PATH by hand. If it still says php is missing, nothing was pushed: tell the user (`brew install php`).
+- **Compressors.** `./push` stops before uploading if a compressor for the waiting files is missing, and prints the command (`brew install oxipng jpeg-turbo gifsicle ffmpeg` covers all of them). Install it and push again, so nothing goes up uncompressed. Don't set `ALLOW_UNCOMPRESSED=1` unless the user asks for that. Keep full-quality originals (lossless PNGs, video masters) outside `projects/`, for example on the user's Google Drive; the site copy is the compressed one.
