@@ -78,7 +78,7 @@ Both auto-generate `video` and `youtube` tags — do not add those manually.
 
 The site is public, so nothing that goes into a project may give away sensitive personal information. A name is fine (Leo's, a collaborator's in `credits`). These are not:
 
-- **Where something is.** No latitude and longitude, of any place: not in text, not in a link (`?location=40.7,-73.9`, a Google Maps address with coordinates in it), not in a code sample, and not in a photo's EXIF data. No home or studio address either. A neighborhood or city in words is fine.
+- **Where something is.** No latitude and longitude, of any place: not in text, not in a link (`?location=40.7,-73.9`, a Google Maps address with coordinates in it), not in a code sample, and not in a photo's EXIF data. No home or studio address either. A neighborhood or city in words is fine. When a link or an example cannot work without coordinates (an API endpoint that takes `?location=`), use the generic New York City point, `40.7128,-74.0060` (City Hall), and no other. A point the user has chosen for one project, rounded to three decimals, is also fine for that project (the map link in `historical-aerial-photo-viewer`).
 - **Contact details and identifiers.** No personal email address, phone number, or account or device identifier (a serial number, a Tailscale name, a private IP address).
 - **Secrets.** No API keys, tokens or passwords, including in code samples and in files under `downloads/`.
 - **Other people.** Nothing personal about anyone else beyond their name, unless the user says it is meant to be public.
