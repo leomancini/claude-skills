@@ -1,6 +1,6 @@
 ---
 name: device-frame
-description: Put phone screenshots into a device frame (iPhone bezel mockup) as transparent PNGs, using the bundled frame or any frame PNG with a transparent screen cutout. Use this whenever the user wants screenshots "in a device frame", "in a phone frame", "in an iPhone mockup", "framed", "wrapped in a bezel", or asks to make app screenshots look like they're on a device, including batch requests over a folder of screenshots. Also use it to lay framed phones out side by side on one canvas: a "3-up", "2-up", a row or strip of phones.
+description: Put phone screenshots into a device frame (iPhone bezel mockup) as transparent PNGs, using the bundled frame or any frame PNG with a transparent screen cutout. Use this whenever the user wants screenshots "in a device frame", "in a phone frame", "in an iPhone mockup", "framed", "wrapped in a bezel", or asks to make app screenshots look like they're on a device, including batch requests over a folder of screenshots. Also use it to lay framed phones out side by side on one canvas: a "3-up", "2-up" (two large staggered phones), a row or strip of phones.
 ---
 
 # Device Frame
@@ -61,6 +61,14 @@ Any count works. The row is centred, and phones that fall outside the canvas are
 which is how a wider strip is made: five phones with `--spacing 627 --dim-edges 55` gives
 three full phones and a darkened, cropped one at each end. Other options: `--canvas`,
 `--height`, `--bg` (`none` for transparent). Run `lineup.sh --help` for the list.
+
+For a close-up of two phones, pass `--two-up` and two framed PNGs. It is the same canvas
+with the phones much larger (2080px high, centres 1060px apart) and staggered by 437px: the
+left phone starts 95px from the top and runs off the bottom of the canvas, and the right one
+runs off the top and ends 95px from the bottom. So put the screenshot whose top matters on
+the left and the one whose bottom matters on the right. `--stagger PX` does the same shift
+for any other layout. Use the 3-up by default and the two-up only when the user asks for
+two phones or a close-up.
 
 Look at the result before reporting it, and name projects-site files in the existing
 pattern (`000-1-3up@2x.png`).
