@@ -74,6 +74,21 @@ The `screenshots/` folder renders its files in alphabetical order. Besides image
 
 Both auto-generate `video` and `youtube` tags — do not add those manually.
 
+## No sensitive personal information
+
+The site is public, so nothing that goes into a project may give away sensitive personal information. A name is fine (Leo's, a collaborator's in `credits`). These are not:
+
+- **Where something is.** No latitude and longitude, of any place: not in text, not in a link (`?location=40.7,-73.9`, a Google Maps address with coordinates in it), not in a code sample, and not in a photo's EXIF data. No home or studio address either. A neighborhood or city in words is fine.
+- **Contact details and identifiers.** No personal email address, phone number, or account or device identifier (a serial number, a Tailscale name, a private IP address).
+- **Secrets.** No API keys, tokens or passwords, including in code samples and in files under `downloads/`.
+- **Other people.** Nothing personal about anyone else beyond their name, unless the user says it is meant to be public.
+
+How to apply it:
+
+- Read every piece of text before it goes in (`manifest.json`, `longDescription.txt`, `.txt` files in `screenshots/`, anything in `downloads/`) and look at every screenshot and photo for the same things showing in the picture (a chat with a phone number, a map centered on home, a shipping label).
+- Photos: `./push` runs `tools/strip-location`, which removes the GPS block and the camera and lens serial numbers from every JPG, PNG and WEBP before upload and keeps everything else, including an HDR gain map. Do not rely on it for anything it does not cover: video files, and whatever is visible in the picture itself.
+- If something sensitive is needed to tell the project's story, stop and ask the user before adding it. If you find something sensitive that is already on the site, tell the user; do not quietly leave it.
+
 ## Workflow
 
 1. Run `./pull` from the projects-site-generator directory to sync the latest changes before doing anything else. It pulls the site code with git and the `projects/` content with rsync.
