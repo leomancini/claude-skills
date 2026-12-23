@@ -1,6 +1,6 @@
 ---
 name: device-frame
-description: Put phone screenshots into a device frame (iPhone bezel mockup) as transparent PNGs, using the bundled frame or any frame PNG with a transparent screen cutout. Use this whenever the user wants screenshots "in a device frame", "in a phone frame", "in an iPhone mockup", "framed", "wrapped in a bezel", or asks to make app screenshots look like they're on a device, including batch requests over a folder of screenshots.
+description: Put phone screenshots into a device frame (iPhone bezel mockup) as transparent PNGs, using the bundled frame or any frame PNG with a transparent screen cutout. Use this whenever the user wants screenshots "in a device frame", "in a phone frame", "in an iPhone mockup", "framed", "wrapped in a bezel", or asks to make app screenshots look like they're on a device, including batch requests over a folder of screenshots. Also use it to lay framed phones out side by side on one canvas: a "3-up", "2-up", a row or strip of phones.
 ---
 
 # Device Frame
@@ -39,6 +39,31 @@ globbing a whole folder is safe. Run `frame.sh --help` for all options.
    an outer bezel corner with `magick OUT.png -crop 160x160+60+60 +repage -background magenta
    -flatten -scale 300% /tmp/corner.png` and view it. The user judges these by their edges.
 4. Report the output paths and sizes. Mention that the background is transparent.
+
+## 3-ups and strips
+
+`scripts/lineup.sh` puts framed phones side by side on one canvas. Frame the screenshots
+first, then pass the framed PNGs in left-to-right order:
+
+```bash
+~/.claude/skills/device-frame/scripts/lineup.sh --out ~/Desktop/3up.png \
+  framed/IMG_1-framed.png framed/IMG_2-framed.png framed/IMG_3-framed.png
+```
+
+The defaults are the standard 3-up used on the projects site: a 2300x1293 black canvas,
+each framed phone resized to 1160px high, phone centres 680px apart. With the bundled frame
+the row of three then measures about 1899x1104, with 200px margins left and right and 94px
+top and bottom. Use these sizes unless the user asks for something else, so every 3-up
+matches. (The older, smaller layout is retired; rebuild an old 3-up from the original
+screenshots rather than upscaling it.)
+
+Any count works. The row is centred, and phones that fall outside the canvas are cropped,
+which is how a wider strip is made: five phones with `--spacing 627 --dim-edges 55` gives
+three full phones and a darkened, cropped one at each end. Other options: `--canvas`,
+`--height`, `--bg` (`none` for transparent). Run `lineup.sh --help` for the list.
+
+Look at the result before reporting it, and name projects-site files in the existing
+pattern (`000-1-3up@2x.png`).
 
 ## Why the script does what it does
 
