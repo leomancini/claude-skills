@@ -63,7 +63,7 @@ Descriptions follow the house style: every short description should sound like t
 
 Match their voice, length, sentence structure, punctuation and capitalization, and how they open. Don't make one sound like the other: short descriptions follow the short-description pattern, and long descriptions follow the long-description pattern. Apply this whether you write the text yourself or tidy up what the user gave you, but keep the user's facts and don't invent details.
 
-For long descriptions, also read `long-description-style.md` in this skill's folder and follow it, so every project's description sounds the same. Where it and the existing descriptions differ, the style guide wins. It covers length, voice, punctuation, and the other markup tags (`[code=]`, `[bold=]`, `[smallcaps=]`, `[emoji=]`).
+For long descriptions, also read `docs/long-description-style.md` in the projects-site-generator repo and follow it, so every project's description sounds the same. Where it and the existing descriptions differ, the style guide wins. It covers length, voice, punctuation, and the other markup tags (`[code=]`, `[bold=]`, `[smallcaps=]`, `[emoji=]`).
 
 ### screenshots/ Media Conventions
 
@@ -73,6 +73,26 @@ The `screenshots/` folder renders its files in alphabetical order. Besides image
 - **YouTube playlist** — a `.txt` file whose name contains `youtube-playlist` (e.g. `youtube-playlist-1.txt`) containing a playlist URL (`https://www.youtube.com/playlist?list=...` or any watch URL with a `&list=...` param). Every video in the playlist is fetched and rendered as its own individual embedded player, in playlist (oldest-first) order. Supports the same `--autoplay` and `--aspect=` modifiers, which apply to all videos, plus `--newest-first` to reverse the order so the latest video shows first. Playlist contents are cached for 6 hours.
 
 Both auto-generate `video` and `youtube` tags — do not add those manually.
+
+### Thumbnails
+
+Each project has one `thumbnail.jpg` (1200x800), made by `tools/generate-thumbnails`. When making or fixing one by hand, read `docs/thumbnail-style.md` in the projects-site-generator repo and follow it: it sets the standard framing for a 1-up phone, 3-up phones, a browser window, a grid of items and a screen, and says how to mark a thumbnail as hand-made (`"thumbnailManual": true`) so it is not remade.
+
+### App icon picture
+
+For an iPhone app, the project page can show the app's icon with its name under it, as on the home screen. Build it with `tools/tiles/app-icon-picture.sh` in the projects-site-generator repo, never by hand, so every one is the same:
+
+```bash
+tools/tiles/app-icon-picture.sh --name Share \
+  --out projects/my-project/screenshots/001-icon@2x.png AppIcon.png
+```
+
+- The icon is the 1024x1024 file in the app's `Assets.xcassets/AppIcon.appiconset`.
+- The name is what iOS shows under the icon: `INFOPLIST_KEY_CFBundleDisplayName` in `project.pbxproj` (or `CFBundleDisplayName` in `Info.plist`), and the target's name when neither is set. Do not use the project's name on the site.
+- Number the file so it comes after the project's screenshots (`001-icon@2x.png` after `000-3up@2x.png`).
+- The picture is 2300x1293 on black, the size of a standard 3-up, with a 300px icon. The script saves it without a transparency channel: the page leaves the faint edge off any PNG that has one.
+
+References: `multi-platform-broadcast`, `soft-electronics-controller-app`.
 
 ## No sensitive personal information
 
@@ -100,21 +120,21 @@ How to apply it:
    - Before you write the short or long description, read existing ones and follow the house style (see "House style" above).
 4. Create the project folder at `~/Developer/Local Server Root/projects-site-generator/projects/{folder-name}/`.
 5. Write `manifest.json` with the gathered data.
-6. If the user provided a long description or asked for one, write `longDescription.txt` following `long-description-style.md`.
+6. If the user provided a long description or asked for one, write `longDescription.txt` following `docs/long-description-style.md`.
 7. If the user wants to add screenshots, create the `screenshots/` folder and let them know to place files there. Images (PNG/JPG/GIF) and videos (MP4/MOV) don't need compressing by hand: `./push` compresses new media automatically (lossless for images, visually lossless H.264 for videos).
    - Screenshots render in filename order and flow side by side, wrapping when the row is full. To force the next item onto a new row on wide screens, add `--break` to a file's name (e.g. `000-3-3up--break@2x.png`). It works on images, videos, audio and YouTube files, but not plain `.txt` text files (their `--suffix` is a style class).
 8. Ask the user if they want to push the changes now. If yes, run `./push "Add {project name}" {folder-name}` from the projects-site-generator directory (the folder name makes it sync only that project, which is much faster). The script:
    - pulls first, and stops if this copy is behind the server,
    - compresses new media (`tools/compress-media`),
-   - rebuilds the site cache (`tools/update-cache`, needs the PHP CLI),
+   - uploads new and changed files in `projects/` to leomancini.net with rsync (`tools/sync-projects push`). `projects/` is not a git repo. Preview with `./tools/sync-projects push --dry-run {folder-name}`. A push never deletes files on the server; see "Removing or renaming a screenshot" below,
    - commits and pushes the site code with git (GitHub and leomancini.net),
-   - mirrors `projects/` to leomancini.net with rsync (`tools/sync-projects push`). `projects/` is not a git repo. Preview with `./tools/sync-projects push --dry-run`. Because `./push` pulls first, it never deletes files on the server; see "Removing or renaming a screenshot" below.
+   - has the server make the list of projects and the finished pages from its own files (`tools/build-site`). Nothing is built on this computer and the list is not in git.
    If the projects sync fails, don't retry it right away: the server's disk stalls under load, so tell the user and let them decide when to run `./tools/sync-projects push` again.
 
 ## Things that go wrong
 
 The repo's `CLAUDE.md` has the full rules; read it before any push. Three things to know up front:
 
-- **Removing or renaming a screenshot.** `./push` cannot delete anything on the server: it pulls first, and the pull downloads again every file that is on the server and missing locally. So replacing a project's screenshots with a different set needs the steps under "Deleting files from the server" in `CLAUDE.md`: `./pull {folder-name}`, delete the old files locally (after the pull, not before), `./tools/sync-projects push --dry-run {folder-name}`, show the user the `*deleting` lines and get a yes, `CONFIRM_DELETES=<count> ./tools/sync-projects push {folder-name}`, then `./push "message" {folder-name}` for the cache. If old screenshots are still on the page after a push, this is why.
-- **PHP.** The cache step needs the PHP CLI. `tools/update-cache` finds the one inside `/Applications/MAMP` by itself when `php` is not on PATH, so don't set PATH by hand. If it still says php is missing, nothing was pushed: tell the user (`brew install php`).
+- **Removing or renaming a screenshot.** `./push` only adds and updates; it cannot delete anything on the server, and a file deleted locally with `rm` comes back with the next pull. To delete: `./pull {folder-name}`, then `./tools/sync-projects remove {folder-name}/screenshots/<file>` (several paths are fine); it lists the files and stops. Show the user that list, get a yes, and run it again with `CONFIRM_DELETES=<count>`. To rename: `./tools/sync-projects rename <old> <new>` (paths under `projects/`; works for a whole project too). Both make the site again by themselves. To replace a screenshot under the same name, overwrite it and push. Details are under "Deleting and renaming on the server" in `CLAUDE.md`.
+- **The page did not change after a push.** The last step of `./push` makes the pages on the server. If it failed (the push says so), everything is uploaded but the old page is still served: run `./push` again.
 - **Compressors.** `./push` stops before uploading if a compressor for the waiting files is missing, and prints the command (`brew install oxipng jpeg-turbo gifsicle ffmpeg` covers all of them). Install it and push again, so nothing goes up uncompressed. Don't set `ALLOW_UNCOMPRESSED=1` unless the user asks for that. Keep full-quality originals (lossless PNGs, video masters) outside `projects/`, for example on the user's Google Drive; the site copy is the compressed one.
