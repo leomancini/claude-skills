@@ -50,5 +50,7 @@ For a folder, run the steps per photo.
 
 - The key is read from `GEMINI_API_KEY`, else from `~/.config/ai-photo-retouch/gemini_api_key`.
 - The model redraws the whole frame, so fine texture and small text are its rendering, not the camera's. Check small text in the detail preview.
+- White balance trusts the brightest near-neutral pixels. With no real white in frame (a wood table, fabric, a coloured backdrop) it locks onto pale highlights and shifts the photo the wrong way: rerun with `--reuse` and `--wb 0`.
+- Correcting a warm wall to neutral also cools the screen's own colours, since a screen emits light and is not lit by the room. If the screen content turns blue, use `--wb 0.5`.
 - A "HIGH" mean difference in the output means the model may have reframed the photo: look before accepting.
 - Dependencies live in `~/.claude/skills/ai-photo-retouch/.venv` (pillow, numpy, scipy). Rebuild with `python3 -m venv .venv && .venv/bin/pip install pillow numpy scipy`.
