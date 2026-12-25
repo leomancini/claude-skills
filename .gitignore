@@ -1,1 +1,3 @@
 synced/
+.venv/
+__pycache__/
