@@ -30,7 +30,8 @@ RATIOS = {"1:1": 1, "4:3": 4 / 3, "3:4": 3 / 4, "3:2": 3 / 2, "2:3": 2 / 3,
 PROMPT = (
     "Remove every hair, fibre and strand of lint, every scratch and scuff (long or short, "
     "fine or deep), and all dust specks and fingerprints from {where}. Clean every surface "
-    "of it, front, top and sides, not only the most obvious one. Keep the material's own "
+    "of it, front, top and sides, not only the most obvious one. Also remove any stray hair, "
+    "fibre, lint or crumb lying on the background and on the surface it sits on. Keep the material's own "
     "surface texture, grain, pattern and finish: those are not defects. "
     "Change nothing else: keep every other detail, all text and graphics, textures, "
     "lighting, colors, framing and composition exactly as they are. Do not brighten, dim, "
