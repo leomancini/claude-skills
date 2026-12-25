@@ -6,8 +6,9 @@ description: Retouch a photo of an object or product with Nano Banana 3 - remove
 # AI photo retouch
 
 Sends a photo to Nano Banana 3 (`gemini-nano-banana-3`) to remove dust, hairs, lint,
-fingerprints and scratches, and uses the model's full 4K render as the result. Do not patch
-the model's fixes onto the original pixels: that leaves defects behind and was rejected.
+fingerprints and scratches, and uses the model's full 4K render as the result. The render is
+used whole: compositing only its fixes onto the original pixels leaves defects behind
+wherever they touch text or edges.
 
 Then, once the image comes back, the script colour corrects it:
 
