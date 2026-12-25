@@ -30,7 +30,8 @@ RATIOS = {"1:1": 1, "4:3": 4 / 3, "3:4": 3 / 4, "3:2": 3 / 2, "2:3": 2 / 3,
 PROMPT = (
     "Remove every hair, fibre and strand of lint, every scratch and scuff (long or short, "
     "fine or deep), and all dust specks and fingerprints from {where}. Clean every surface "
-    "of it, front, top and sides, not only the most obvious one. Also remove any stray hair, "
+    "of it, front, top and sides, not only the most obvious one. Dark and shadowed faces "
+    "matter most: every tiny pale speck on them is dust and must go, leaving them evenly clean. Also remove any stray hair, "
     "fibre, lint or crumb lying on the background and on the surface it sits on. Keep the material's own "
     "surface texture, grain, pattern and finish: those are not defects. "
     "Change nothing else: keep every other detail, all text and graphics, textures, "
@@ -147,6 +148,8 @@ def main():
     p.add_argument("--out", help="default: retouched/<photo>-retouched.jpg in the original's folder")
     p.add_argument("--overwrite", action="store_true")
     p.add_argument("--reuse", help="a generated image from an earlier run, instead of calling the model")
+    p.add_argument("--refine", help="a generated image from an earlier run that still has defects: "
+                                    "send it to the model again for a second cleaning pass")
     p.add_argument("--workdir", help="where to keep the generated image and previews")
     p.add_argument("--wb", type=float, default=1.0, help="white balance strength, 0 turns it off")
     p.add_argument("--levels", type=float, default=1.0, help="black/white point strength, 0 turns it off")
@@ -163,7 +166,11 @@ def main():
     os.makedirs(workdir, exist_ok=True)
     orig, exif = load(src)
 
-    gen_path = args.reuse or generate(orig, PROMPT.format(where=args.where), workdir)
+    if args.refine:
+        again = Image.open(args.refine).convert("RGB")
+        gen_path = generate(again, PROMPT.format(where=args.where), workdir)
+    else:
+        gen_path = args.reuse or generate(orig, PROMPT.format(where=args.where), workdir)
     gen = Image.open(gen_path).convert("RGB")
     gen_size = gen.size
     gen = gen.resize(orig.size, Image.LANCZOS)
@@ -192,6 +199,12 @@ def main():
         small.save(os.path.join(workdir, name + ".jpg"), quality=90)
         im.crop(box).save(os.path.join(workdir, name + "-detail.jpg"), quality=92)
         previews += [os.path.join(workdir, name + ".jpg"), os.path.join(workdir, name + "-detail.jpg")]
+    # Dust hides in dark areas: a large copy with the shadows lifted makes what is left easy to see.
+    lifted = res.copy()
+    lifted.thumbnail((2400, 2400), Image.LANCZOS)
+    lifted = Image.fromarray((np.clip((np.asarray(lifted) / 255.0) ** 0.45 * 1.15, 0, 1) * 255).astype(np.uint8))
+    lifted.save(os.path.join(workdir, "after-shadows.jpg"), quality=90)
+    previews.append(os.path.join(workdir, "after-shadows.jpg"))
 
     print("saved:", out, "%dx%d" % orig.size, "sRGB, SDR")
     print("model output %dx%d, mean difference from original %.1f%s" % (
