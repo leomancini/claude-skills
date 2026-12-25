@@ -29,7 +29,9 @@ RATIOS = {"1:1": 1, "4:3": 4 / 3, "3:4": 3 / 4, "3:2": 3 / 2, "2:3": 2 / 3,
           "16:9": 16 / 9, "9:16": 9 / 16, "5:4": 5 / 4, "4:5": 4 / 5, "21:9": 21 / 9}
 PROMPT = (
     "Remove every hair, fibre and strand of lint, every scratch and scuff (long or short, "
-    "fine or deep), and all dust specks and fingerprints from {where}. "
+    "fine or deep), and all dust specks and fingerprints from {where}. Clean every surface "
+    "of it, front, top and sides, not only the most obvious one. Keep the material's own "
+    "surface texture, grain, pattern and finish: those are not defects. "
     "Change nothing else: keep every other detail, all text and graphics, textures, "
     "lighting, colors, framing and composition exactly as they are. Do not brighten, dim, "
     "recolor or redraw anything: dim lines stay dim, and every element keeps its brightness."
@@ -139,7 +141,7 @@ def vibrance(f, amount):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("photo")
-    p.add_argument("--where", default="the surfaces in this photo",
+    p.add_argument("--where", default="the object in this photo, including any screen or glass on it",
                    help="what to clean, in words, for the model prompt")
     p.add_argument("--out", help="default: retouched/<photo>-retouched.jpg in the original's folder")
     p.add_argument("--overwrite", action="store_true")
