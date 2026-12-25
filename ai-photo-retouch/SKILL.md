@@ -27,7 +27,7 @@ $S/.venv/bin/python $S/scripts/ai_photo_retouch.py "/path/to/photo.jpeg" \
   --where "the glass of the dark display screen"
 ```
 
-Output goes into a `retouched` folder next to the original, as `retouched/<name>-cleaned.jpg`. The folder is created if needed. The original is never touched and an
+Output goes into a `retouched` folder next to the original, as `retouched/<name>-retouched.jpg`. The folder is created if needed. The original is never touched and an
 existing output is not replaced without `--overwrite`. HEIC input works.
 
 Each run without `--reuse` is one paid 4K generation on Leo's Gemini key.

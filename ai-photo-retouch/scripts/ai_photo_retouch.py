@@ -141,7 +141,7 @@ def main():
     p.add_argument("photo")
     p.add_argument("--where", default="the surfaces in this photo",
                    help="what to clean, in words, for the model prompt")
-    p.add_argument("--out", help="default: retouched/<photo>-cleaned.jpg in the original's folder")
+    p.add_argument("--out", help="default: retouched/<photo>-retouched.jpg in the original's folder")
     p.add_argument("--overwrite", action="store_true")
     p.add_argument("--reuse", help="a generated image from an earlier run, instead of calling the model")
     p.add_argument("--workdir", help="where to keep the generated image and previews")
@@ -151,7 +151,7 @@ def main():
     args = p.parse_args()
 
     src = os.path.abspath(args.photo)
-    name = os.path.splitext(os.path.basename(src))[0] + "-cleaned.jpg"
+    name = os.path.splitext(os.path.basename(src))[0] + "-retouched.jpg"
     out = args.out or os.path.join(os.path.dirname(src), "retouched", name)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     if os.path.exists(out) and not args.overwrite:
