@@ -32,7 +32,9 @@ scratchpad first; `-` reads it from stdin. For an image alone, pass an empty fil
 The bot's token stays on the FCC server: the script runs its Discord calls there over SSH. Never
 print the token or copy it to this computer. The server's SSH address is read from
 `$FCC_DISCORD_HOST` or `~/.config/fcc-discord/host` (one line, `user@host`). This repo is public, so
-do not write the address into it.
+do not write the address into it. That file is a link to `Documents/Skills/fcc-discord-post/host` in
+Google Drive. If it is missing (a new computer), link it once Drive for desktop is set up:
+`mkdir -p ~/.config/fcc-discord && ln -s ~/Library/CloudStorage/GoogleDrive-*/"My Drive"/*Documents/Skills/fcc-discord-post/host ~/.config/fcc-discord/host`
 
 ## Writing the message
 
